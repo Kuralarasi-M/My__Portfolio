@@ -1,58 +1,90 @@
-import "./App.css"
-
-import { Container, Row, Table } from "react-bootstrap"
-import { MdSubtitles } from "react-icons/md";
-import { ImOffice, ImProfile } from "react-icons/im";
-import { BsPersonWorkspace } from "react-icons/bs";
+import "./App.css";
+import { Card, Col, Container, Row } from "react-bootstrap";
+import { ImOffice } from "react-icons/im";
 import { RxLapTimer } from "react-icons/rx";
-import Stars from "./Stars";
+import { BsPersonWorkspace } from "react-icons/bs";
+import { motion } from "framer-motion";
+import { fadeUpItem, staggerContainer, VIEWPORT_CONFIG } from "./animations";
+
+const EXPERIENCES = [
+  {
+    type: "Employment",
+    role: "Junior Software Engineer",
+    company: "Truckrr Information Services Pvt. Ltd.",
+    duration: "July 2026 – Present",
+    summary:
+      "Developing and maintaining full-stack web applications using React, TypeScript, C#, and ASP.NET Core. Building REST APIs, integrating SQL Server and PostgreSQL databases, and delivering responsive user interfaces.",
+  },
+  {
+    type: "Internship",
+    role: "Software Developer Intern",
+    company: "Truckrr Information Services Pvt. Ltd.",
+    duration: "January 2026 – June 2026",
+    summary:
+      "Contributed to frontend and backend feature development, API integration, and database operations while collaborating with the engineering team on real-world software workflows.",
+  },
+  {
+    type: "Training",
+    role: ".NET Full-Stack Training",
+    company: "Gislen Software",
+    duration: "April 2025 – October 2025",
+    summary:
+      "Completed intensive training focused on C#, ASP.NET, Entity Framework Core, SQL Server, HTML, CSS, JavaScript, Bootstrap, jQuery, and ReactJS. Gained hands-on experience in full-stack web development, database connectivity, and responsive UI design.",
+  },
+];
 
 const Internship = () => {
   return (
-    <div className="glass-photo">
-        <Stars />
-        <div className="d-flex justify-content-center align-items-center w-100 mx-auto p-2 ">
-              <h3 className="page-title">Internship</h3>
-        </div>
-      <Container className="d-flex justify-content-center align-items-center gap-3 vh-90 mt-3">
-        <Row className='d-flex flex-row justify-content-around align-items-center' >
-            <Table  className="rounded-4  overflow-hidden shadow-sm table table-bordered table-striped table-hover table-responsive table-transparent w-75 shadow">
-              <tbody className="p-3">
-                <tr>
-            <th>< MdSubtitles   className="mx-1" ></MdSubtitles>Title</th>
-            <td>Software Engineer Intern</td>
-           </tr>
-           <tr>
-            <th><ImOffice className="mx-1"></ImOffice>Company</th>
-            <td>Gislen Sotware</td>
-           </tr>
-           <tr>
-            <th><BsPersonWorkspace className="mx-1"></BsPersonWorkspace>Role</th>
-            <td>Software Engineer Trainee</td>
-           </tr>
-           <tr>
-            <th>< RxLapTimer className="mx-1"></RxLapTimer>Duration</th>
-            <td>6 Months (Apr 2025 - Oct 2025)</td>
-           </tr>
-            <tr>
-            <th><ImProfile className="mx-1"></ImProfile>Summary</th>
-            <td> Completed intensive training focused on C#, ASP.NET, Entity Framework Core, SQL Server, HTML, CSS, JavaScript,
- Bootstrap, jQuery, and ReactJS.
- Gained hands-on understanding of front-end and back-end web development using the .NET technology stack.
- Learned to apply software development principles, database connectivity, and responsive UI design in real-world
- scenarios</td>
-           </tr>
-                </tbody>
-           
-        </Table>
-        <div >
-         
-        </div>
-        </Row>
-       
+    <div className="glass-photo py-5">
+      <Container>
+        <motion.div
+          variants={fadeUpItem}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
+          className="d-flex justify-content-center align-items-center w-100 mx-auto p-2 mb-4"
+        >
+          <h3 className="page-title">Experience</h3>
+        </motion.div>
+
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
+        >
+          <Row className="d-flex justify-content-center g-4">
+            {EXPERIENCES.map((exp) => (
+              <Col key={`${exp.role}-${exp.duration}`} xs={11} lg={9}>
+                <motion.div variants={fadeUpItem}>
+                  <Card className="p-4 card-custom cardColor">
+                    <div className="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                      <div>
+                        <span className="role-badge mb-2">{exp.type}</span>
+                        <h5 className="fw-bold mb-1">
+                          <BsPersonWorkspace className="me-2 accent-icon" />
+                          {exp.role}
+                        </h5>
+                        <p className="mb-0 fw-semibold">
+                          <ImOffice className="me-2 accent-icon" />
+                          {exp.company}
+                        </p>
+                      </div>
+                      <span className="text-secondary-theme fw-semibold">
+                        <RxLapTimer className="me-1 accent-icon" />
+                        {exp.duration}
+                      </span>
+                    </div>
+                    <p className="text-secondary-theme mb-0 mt-2">{exp.summary}</p>
+                  </Card>
+                </motion.div>
+              </Col>
+            ))}
+          </Row>
+        </motion.div>
       </Container>
     </div>
-  )
-}
+  );
+};
 
-export default Internship
+export default Internship;

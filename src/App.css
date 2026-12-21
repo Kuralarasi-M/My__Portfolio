@@ -1,18 +1,26 @@
+.table-transparent {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+  transition: var(--theme-transition);
+}
+
 .table-transparent th,
 .table-transparent td,
 .table-transparent tbody tr,
 .table-transparent tbody th,
-.table-transparent tbody td{
-    background-color: transparent !important;
-    border:2px solid transparent;
-    font-weight: 500;
-    
+.table-transparent tbody td {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+  font-weight: 500;
+  transition: var(--theme-transition);
 }
 
+.table-transparent tbody th {
+  color: var(--accent) !important;
+}
 
-
-
-
-.shadow{
-    box-shadow: 0 8px 20px rgba(250, 101, 225, 0.15)
+.shadow {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
 }

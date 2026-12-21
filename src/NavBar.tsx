@@ -1,29 +1,63 @@
+import { Container, Nav, Navbar } from "react-bootstrap";
+import { NavLink, useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
+import { EASE_SMOOTH } from "./animations";
 
-import { Container, Nav, Navbar } from 'react-bootstrap'
-import { Link } from 'react-router-dom'
+const NAV_ITEMS = [
+  { to: "/", label: "Home", end: true },
+  { to: "/education", label: "Education" },
+  { to: "/skill", label: "Skill" },
+  { to: "/project", label: "Project" },
+  { to: "/intern", label: "Experience" },
+  { to: "/contact", label: "Contact" },
+];
 
 const NavBar = () => {
+  const { pathname } = useLocation();
+
   return (
-    <Navbar  expand="lg" className='navbar-custom'>
-      <Container>
-       
-        <Navbar.Brand as={Link} to="/" className='.navbar-custom .navbar-brand'>Portfolio</Navbar.Brand>
+    <motion.header
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: EASE_SMOOTH }}
+    >
+      <Navbar expand="lg" className="navbar-custom">
+        <Container>
+          <Navbar.Brand as={NavLink} to="/" end>
+            Portfolio
+          </Navbar.Brand>
 
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          
-          <Nav className="ms-auto">
-            <Nav.Link as={Link} to="/" className='.navbar-custom .nav-link'>Home</Nav.Link>
-            <Nav.Link as={Link} to="/education" className='.navbar-custom .nav-link'>Education</Nav.Link>
-            <Nav.Link as={Link} to="/skill" className='.navbar-custom .nav-link'>Skill</Nav.Link>
-            <Nav.Link as={Link} to="/project" className='.navbar-custom .nav-link'>Project</Nav.Link>
-            <Nav.Link as={Link} to="/intern" className='.navbar-custom .nav-link'>Internship</Nav.Link>
-            <Nav.Link as={Link} to="/contact" className='.navbar-custom .nav-link'>Contact</Nav.Link>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
-  )
-}
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse id="basic-navbar-nav">
+            <Nav className="ms-auto">
+              {NAV_ITEMS.map((item) => {
+                const isActive = item.end ? pathname === item.to : pathname.startsWith(item.to);
+                return (
+                  <motion.div
+                    key={item.to}
+                    whileHover={{ y: -1 }}
+                    transition={{ duration: 0.15 }}
+                    className="nav-link-wrap"
+                  >
+                    <Nav.Link as={NavLink} to={item.to} end={item.end}>
+                      {item.label}
+                    </Nav.Link>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-indicator"
+                        className="nav-active-indicator"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                  </motion.div>
+                );
+              })}
+            </Nav>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
+    </motion.header>
+  );
+};
 
-export default NavBar
+export default NavBar;

@@ -1,54 +1,28 @@
-
 import "./stars.css";
 
+const STARS = Array.from({ length: 36 }, (_, i) => ({
+  id: i,
+  x: Math.random(),
+  y: Math.random(),
+  delay: `${(Math.random() * 4).toFixed(2)}s`,
+  scale: (Math.random() * 0.6 + 0.7).toFixed(2),
+}));
+
 export default function Stars() {
-  const stars = Array.from({ length: 90 });
-  const shootingStars = Array.from({ length: 4 });
-
   return (
-    <>
-      {/* Static Galaxy Gradient */}
-      <div className="galaxy-gradient"></div>
-
-      {/* Floating Nebula Clouds */}
-      <div className="nebula nebula-1"></div>
-      <div className="nebula nebula-2"></div>
-      <div className="nebula nebula-3"></div>
-
-      {/* Infinite Blinking Stars */}
-      <div className="stars-wrapper">
-        {stars.map((_, i) => {
-          const randomX = Math.random();
-          const randomY = Math.random();
-          return (
-            <div
-              key={i}
-              className="star"
-              style={{
-                ["--x" as any]: randomX,
-                ["--y" as any]: randomY,
-                animationDelay: `${Math.random() * 4}s`,
-                transform: `scale(${Math.random() * 1.4 + 0.7})`,
-              }}
-            ></div>
-          );
-        })}
-      </div>
-
-      {/* Shooting Stars */}
-      <div className="shooting-stars-wrapper">
-        {shootingStars.map((_, i) => (
-          <div
-            key={i}
-            className="shooting-star"
-            style={{
-              top: `${Math.random() * 40}vh`,
-              left: `${Math.random() * 30}vw`,
-              animationDelay: `${Math.random() * 10}s`,
-            }}
-          ></div>
-        ))}
-      </div>
-    </>
+    <div className="stars-wrapper" aria-hidden="true">
+      {STARS.map((star) => (
+        <div
+          key={star.id}
+          className="star"
+          style={{
+            ["--x" as string]: star.x,
+            ["--y" as string]: star.y,
+            animationDelay: star.delay,
+            transform: `scale(${star.scale})`,
+          }}
+        />
+      ))}
+    </div>
   );
 }

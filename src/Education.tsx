@@ -1,53 +1,107 @@
-import { Card, CardImg, CardText, Col, Container, Row } from "react-bootstrap"
-import "./index.css"
-import school1 from './assets/image/school-1.jpg';
-import college from './assets/image/college.jpg';
+import { Card, CardImg, CardText, Col, Container, Row } from "react-bootstrap";
+import "./index.css";
+import school1 from "./assets/image/school-1.jpg";
+import college from "./assets/image/college.jpg";
 import { FaUserGraduate } from "react-icons/fa";
-import { IoBook} from "react-icons/io5";
-
-import { FaBookOpenReader,FaBuildingColumns,FaRankingStar,FaSchoolFlag } from "react-icons/fa6";
-import Stars from "./Stars";
+import { IoBook } from "react-icons/io5";
+import {
+  FaBookOpenReader,
+  FaBuildingColumns,
+  FaRankingStar,
+  FaSchoolFlag,
+} from "react-icons/fa6";
+import { motion } from "framer-motion";
+import { fadeUpItem, staggerContainer, VIEWPORT_CONFIG } from "./animations";
 
 const Education = () => {
   return (
-    
-    <div className="glass-photo">
-        <Stars /> 
-      <Container >
-        <div className="d-flex justify-content-center align-items-center w-100 mx-auto p-2 ">
-              <h3 className="page-title">Education</h3>
-        </div>
-      
-        <Row className="d-flex justify-content-center align-items-center gap-3 vh-90 mt-3">
-          <Col xs={10} md={3}>
-           <Card className="p-3  card-img-responsive card-custom bg-transparent cardColor">
-            <CardImg src={college} className="card-img-responsive "></CardImg>
-            <Card.Text ><FaUserGraduate className="mx-2"color="rgba(100, 3, 190, 1)"/><b>Bachelor of Engineering (2021 – 2025) </b> </Card.Text>
-               
-              <CardText><FaBookOpenReader className="mx-2" color="rgba(100, 3, 190, 1)"/>(BE/ECE) - Electronics & Communication Engineering</CardText> 
-              <CardText><FaRankingStar className="mx-2" color="rgba(100, 3, 190, 1)"/>CGPA : <b>8.1</b> </CardText>
-              <CardText><FaBuildingColumns className="mx-2" color="rgba(100, 3, 190, 1)"/>Adhi College of Engineering and Technology</CardText>
-           
-           </Card>
-          </Col>
-          <Col xs={10} md={3}>
-           <Card className="p-3 card-img-responsive card-custom bg-transparent cardColor">
-            <CardImg src={school1} className="card-img-responsive"></CardImg>
-            <CardText><IoBook className="mx-2" color="rgba(100, 3, 190, 1)"/><b>HSC (2020 – 2021)</b></CardText>
-             <CardText><FaRankingStar className="mx-2" color="rgba(100, 3, 190, 1)"/>Percentage - <b>88%</b></CardText>
-              <CardText><IoBook className="mx-2" color="rgba(100, 3, 190, 1)"/><b>SSLC (2018-2019)</b></CardText>
-            
-            <Card.Text><FaRankingStar className="mx-2" color="rgba(100, 3, 190, 1)"/>Percentage - <b>87%</b></Card.Text>
-             
-              <CardText><FaSchoolFlag className="mx-2" color="rgba(100, 3, 190, 1)"/>Government Higher Secondary School</CardText>
-              
-           </Card>
-          </Col>
-          
-        </Row>
+    <div className="glass-photo py-5">
+      <Container>
+        <motion.div
+          variants={fadeUpItem}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
+          className="d-flex justify-content-center align-items-center w-100 mx-auto p-2 mb-4"
+        >
+          <h3 className="page-title">Education</h3>
+        </motion.div>
+
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_CONFIG}
+        >
+          <Row className="d-flex justify-content-center align-items-stretch g-4">
+            <Col xs={11} md={5} lg={4}>
+              <motion.div variants={fadeUpItem} className="h-100">
+                <Card className="p-3 card-custom cardColor h-100">
+                  <CardImg
+                    src={college}
+                    alt="Adhi College of Engineering and Technology"
+                    loading="lazy"
+                    decoding="async"
+                    className="card-img-responsive mb-3"
+                  />
+                  <CardText>
+                    <FaUserGraduate className="me-2 accent-icon" />
+                    <b>B.E. Electronics and Communication Engineering</b>
+                  </CardText>
+                  <CardText>
+                    <FaBuildingColumns className="me-2 accent-icon" />
+                    Adhi College of Engineering and Technology
+                  </CardText>
+                  <CardText>
+                    <FaBookOpenReader className="me-2 accent-icon" />
+                    2021–2025
+                  </CardText>
+                  <CardText className="mb-0">
+                    <FaRankingStar className="me-2 accent-icon" />
+                    CGPA: <b>8.22/10</b>
+                  </CardText>
+                </Card>
+              </motion.div>
+            </Col>
+
+            <Col xs={11} md={5} lg={4}>
+              <motion.div variants={fadeUpItem} className="h-100">
+                <Card className="p-3 card-custom cardColor h-100">
+                  <CardImg
+                    src={school1}
+                    alt="Government Higher Secondary School"
+                    loading="lazy"
+                    decoding="async"
+                    className="card-img-responsive mb-3"
+                  />
+                  <CardText>
+                    <IoBook className="me-2 accent-icon" />
+                    <b>HSC / 12th (2020 – 2021)</b>
+                  </CardText>
+                  <CardText>
+                    <FaRankingStar className="me-2 accent-icon" />
+                    Percentage: <b>88%</b>
+                  </CardText>
+                  <CardText>
+                    <IoBook className="me-2 accent-icon" />
+                    <b>SSLC / 10th (2018 – 2019)</b>
+                  </CardText>
+                  <CardText>
+                    <FaRankingStar className="me-2 accent-icon" />
+                    Percentage: <b>87%</b>
+                  </CardText>
+                  <CardText className="mb-0">
+                    <FaSchoolFlag className="me-2 accent-icon" />
+                    Government Higher Secondary School
+                  </CardText>
+                </Card>
+              </motion.div>
+            </Col>
+          </Row>
+        </motion.div>
       </Container>
     </div>
-  )
-}
+  );
+};
 
-export default Education
+export default Education;
