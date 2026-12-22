@@ -1,79 +1,101 @@
-/* Container (position on screen) */
+/* Container (position on screen preserved) */
 .toggle-container {
   position: fixed;
   top: 72px;
   right: 25px;
-  cursor: pointer;
   z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Toggle background */
+.toggle-attention-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+/* Compact pill button */
 .toggle-button {
-  width: 70px;
-  height: 34px;
+  width: 68px;
+  height: 36px;
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 50px;
+  border-radius: 999px;
   padding: 3px;
   position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  outline: none;
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.22);
   transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
-/* Active state (Dark theme) */
+.toggle-button:hover,
+.toggle-button:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.42);
+}
+
+/* Active state (Dark Mode - subtle cool + amber rim glow) */
 .toggle-button.active {
   background-color: var(--surface);
   border-color: var(--accent);
-  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.25);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.28), 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
-/* Sliding circle */
-.toggle-button::before {
-  content: "";
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  background: var(--accent);
+.toggle-button.active:hover,
+.toggle-button.active:focus-visible {
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4), 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+/* Sliding knob */
+.toggle-knob {
+  position: relative;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  top: 3px;
-  left: 3px;
-  transition: transform 0.3s ease, background-color 0.3s ease;
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
 }
 
-/* Slide when active */
-.toggle-button.active::before {
-  transform: translateX(36px);
+.toggle-button.active .toggle-knob {
+  transform: translateX(32px);
 }
 
-/* Icons */
-.icon {
-  position: absolute;
-  font-size: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+.toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
-/* Sun (left) */
-.icon.sun {
-  left: 9px;
-  opacity: 1;
-}
+@media (max-width: 767.98px) {
+  .toggle-container {
+    top: 66px;
+    right: 16px;
+  }
 
-/* Moon (right) */
-.icon.moon {
-  right: 9px;
-  opacity: 0;
-}
+  .toggle-button {
+    width: 62px;
+    height: 32px;
+  }
 
-/* Switch icons */
-.toggle-button.active .sun {
-  opacity: 0;
-  transform: translateY(-50%) scale(0.6);
-}
+  .toggle-knob {
+    width: 24px;
+    height: 24px;
+  }
 
-.toggle-button.active .moon {
-  opacity: 1;
-  transform: translateY(-50%) scale(1.05);
+  .toggle-button.active .toggle-knob {
+    transform: translateX(30px);
+  }
 }

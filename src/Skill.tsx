@@ -21,6 +21,7 @@ import {
 import { MdSecurity, MdLayers } from "react-icons/md";
 import { motion } from "framer-motion";
 import { fadeUpItem, staggerContainer, VIEWPORT_CONFIG } from "./animations";
+import TechConveyor from "./TechConveyor";
 
 const SKILL_GROUPS = [
   {
@@ -128,6 +129,8 @@ const Skill = () => {
             ))}
           </Row>
         </motion.div>
+
+        <TechConveyor />
       </Container>
     </div>
   );
